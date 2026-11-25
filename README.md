@@ -174,8 +174,6 @@ You should see: `git push` works, and pre-commit runs when you commit.
 
 You should see: error numbers on the test set. Write them down. They are your baseline.
 
-Do not spend more than an evening here. A better model is not the aim. Note that the test part is the last 20% of the cold months, so it is similar to what the model learned. It will look much better than it will on summer data later.
-
 ### Part 3: Version the data with DVC
 
 Git is poor at large files, so DVC keeps the data in storage and Git keeps a small pointer file.
