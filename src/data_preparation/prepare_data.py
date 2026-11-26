@@ -7,6 +7,7 @@ Writes into ./data :
   live_normal.csv   the held-out days (same weather conditions as training)
   live_shifted.csv  Jul and Aug 2018 (summer and rainy season)
 """
+
 import sys
 from pathlib import Path
 
@@ -20,9 +21,20 @@ out.mkdir(exist_ok=True)
 df = pd.read_csv(src, encoding="latin-1")
 assert df.shape[1] == 14, f"expected 14 columns, found {df.shape[1]}"
 df.columns = [
-    "date", "rentals", "hour", "temperature", "humidity", "wind_speed",
-    "visibility", "dew_point", "solar_radiation", "rainfall", "snowfall",
-    "season", "holiday", "functioning_day",
+    "date",
+    "rentals",
+    "hour",
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "visibility",
+    "dew_point",
+    "solar_radiation",
+    "rainfall",
+    "snowfall",
+    "season",
+    "holiday",
+    "functioning_day",
 ]
 
 # Days when the system was not running have 0 rentals for a reason unrelated
@@ -36,9 +48,20 @@ df["is_weekend"] = (df["weekday"] >= 5).astype(int)
 df["holiday"] = (df["holiday"] == "Holiday").astype(int)
 
 cols = [
-    "datetime", "hour", "weekday", "is_weekend", "holiday", "temperature",
-    "humidity", "wind_speed", "visibility", "dew_point", "solar_radiation",
-    "rainfall", "snowfall", "rentals",
+    "datetime",
+    "hour",
+    "weekday",
+    "is_weekend",
+    "holiday",
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "visibility",
+    "dew_point",
+    "solar_radiation",
+    "rainfall",
+    "snowfall",
+    "rentals",
 ]
 df = df[cols].sort_values("datetime").reset_index(drop=True)
 
@@ -54,5 +77,7 @@ df[(df["datetime"] >= "2018-07-01") & (df["datetime"] < "2018-09-01")].to_csv(
 
 for name in ["train", "live_normal", "live_shifted"]:
     d = pd.read_csv(out / f"{name}.csv")
-    print(f"{name}: {len(d)} rows, mean rentals {d['rentals'].mean():.0f}, "
-          f"mean temperature {d['temperature'].mean():.1f}")
+    print(
+        f"{name}: {len(d)} rows, mean rentals {d['rentals'].mean():.0f}, "
+        f"mean temperature {d['temperature'].mean():.1f}"
+    )

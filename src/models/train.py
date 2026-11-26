@@ -1,8 +1,6 @@
-from lightgbm import LGBMRegressor
 import pandas as pd
-
-from sklearn.metrics import r2_score, mean_absolute_error, root_mean_squared_error
-
+from lightgbm import LGBMRegressor
+from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
 
 model = LGBMRegressor()
 
@@ -28,5 +26,5 @@ rmse = root_mean_squared_error(y_test, predictions)
 r2 = r2_score(y_test, predictions)
 
 print(f"Mean Absolute Error: {mae}")
-print(f"Root Mean Squared Error: {rmse}")   
+print(f"Root Mean Squared Error: {rmse}")
 print(f"R-squared: {r2}")
