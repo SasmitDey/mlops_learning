@@ -1,10 +1,10 @@
-from lightgbm import LGBMClassifier
+from lightgbm import LGBMRegressor
 import pandas as pd
 
 from sklearn.metrics import r2_score, mean_absolute_error, root_mean_squared_error
 
 
-model = LGBMClassifier()
+model = LGBMRegressor()
 
 train_file = "data/train_split.csv"
 test_file = "data/test_split.csv"
