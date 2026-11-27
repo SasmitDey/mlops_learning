@@ -1,8 +1,12 @@
 import pandas as pd
+import yaml
 from lightgbm import LGBMRegressor
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
 
-model = LGBMRegressor()
+with open("params.yaml") as f:
+    params = yaml.safe_load(f)
+
+model = LGBMRegressor(**params["train"])
 
 train_file = "data/train_split.csv"
 test_file = "data/test_split.csv"
