@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 
 def preprocess_data(
@@ -41,4 +42,7 @@ def preprocess_data(
 
 
 if __name__ == "__main__":
-    preprocess_data()
+    with open("params.yaml") as f:
+        params = yaml.safe_load(f)
+
+    preprocess_data(train_ratio=params["preprocess"]["train_ratio"])
