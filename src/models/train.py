@@ -1,10 +1,11 @@
+import json
+
 import mlflow
 import mlflow.sklearn
 import pandas as pd
 import yaml
 from lightgbm import LGBMRegressor
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
-import json
 
 with open("params.yaml") as f:
     params = yaml.safe_load(f)
