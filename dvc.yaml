@@ -1,0 +1,31 @@
+stages:
+  preprocess:
+    cmd: python src/data_preparation/pre_process.py
+    deps:
+      - src/data_preparation/pre_process.py
+      - data/train.csv
+    params:
+      - preprocess.train_ratio
+    outs:
+      - data/train_split.csv
+      - data/test_split.csv
+
+  train:
+    cmd: python src/models/train.py
+    deps:
+      - src/models/train.py
+      - data/train_split.csv
+      - data/test_split.csv
+    params:
+      - train
+    metrics:
+      - metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python src/models/evaluate.py
+    always_changed: true
+    deps:
+      - src/models/evaluate.py
+      - data/test_split.csv
+      - metrics.json

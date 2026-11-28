@@ -1,0 +1,68 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/data_preparation/pre_process.py
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: e2c190e250379a17cddd9f93a875fd28
+      size: 208735
+    - path: src/data_preparation/pre_process.py
+      hash: md5
+      md5: afeffdf4ce5363961261bd272f7ebc81
+      size: 1546
+    params:
+      params.yaml:
+        preprocess.train_ratio: 0.8
+    outs:
+    - path: data/test_split.csv
+      hash: md5
+      md5: 9adfb1f612b8ad2f7bedfea3e81fda33
+      size: 29326
+    - path: data/train_split.csv
+      hash: md5
+      md5: 97831ff7eee4b2d7d3d9f021dd3c17da
+      size: 117608
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - path: data/test_split.csv
+      hash: md5
+      md5: 9adfb1f612b8ad2f7bedfea3e81fda33
+      size: 29326
+    - path: data/train_split.csv
+      hash: md5
+      md5: 97831ff7eee4b2d7d3d9f021dd3c17da
+      size: 117608
+    - path: src/models/train.py
+      hash: md5
+      md5: b20d8160a9cd10b359e005fc407417eb
+      size: 1704
+    params:
+      params.yaml:
+        train:
+          n_estimators: 150
+          learning_rate: 0.001
+          num_leaves: 150
+          max_depth: -1
+          random_state: 42
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: cc907abc8751575cb4824016053e66a0
+      size: 80
+  evaluate:
+    cmd: python src/models/evaluate.py
+    deps:
+    - path: data/test_split.csv
+      hash: md5
+      md5: 9adfb1f612b8ad2f7bedfea3e81fda33
+      size: 29326
+    - path: metrics.json
+      hash: md5
+      md5: cc907abc8751575cb4824016053e66a0
+      size: 80
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: 76ab45a6e93451c10cb3c3c4501af15d
+      size: 2362
