@@ -4,6 +4,7 @@ import pandas as pd
 import yaml
 from lightgbm import LGBMRegressor
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+import json
 
 with open("params.yaml") as f:
     params = yaml.safe_load(f)
@@ -40,6 +41,9 @@ with mlflow.start_run():
     mae = mean_absolute_error(y_test, predictions)
     rmse = root_mean_squared_error(y_test, predictions)
     r2 = r2_score(y_test, predictions)
+
+    with open("metrics.json", "w") as f:
+        json.dump({"mae": mae, "rmse": rmse, "r2": r2}, f)
 
     mlflow.log_metrics({"mae": mae, "rmse": rmse, "r2": r2})
     mlflow.sklearn.log_model(
