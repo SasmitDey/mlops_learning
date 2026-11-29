@@ -1,3 +1,4 @@
+[![CI](https://github.com/SasmitDey/mlops_learning/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SasmitDey/mlops_learning/actions/workflows/ci.yml)
 # MLOps Project: Predicting Hourly Bike Rentals in Seoul
 
 This guide takes a small machine learning model from a CSV file to a monitored, automatically retrained service running on Kubernetes. Follow the parts in order. Each part says what you are doing, the steps, and what you should see when it works.
