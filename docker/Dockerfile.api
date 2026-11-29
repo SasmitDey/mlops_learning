@@ -12,8 +12,8 @@ WORKDIR /app
 
 # Install the packages first. Docker caches this layer, so rebuilds are fast
 # as long as requirements.txt has not changed.
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
 
 # Only the code the API needs.
 COPY src/ ./src/
