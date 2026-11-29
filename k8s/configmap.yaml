@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bike-api-config
+data:
+  # MLflow runs in Docker Compose on your computer. From inside the cluster,
+  # host.docker.internal is how a pod reaches your computer (Docker Desktop).
+  MLFLOW_TRACKING_URI: "http://host.docker.internal:5000"
+  MODEL_NAME: "bike_rentals_model"
+  MODEL_ALIAS: "production"

@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bike-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bike-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # never remove an old pod before a new one is ready
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: bike-api
+    spec:
+      containers:
+        - name: api
+          # Locally built image loaded into kind. Do not use the tag "latest" here,
+          # or Kubernetes will try to download it and fail.
+          image: ghcr.io/sasmitdey/mlops_learning:4a1ed4eac13d3af531abff2e9f0c7c1738ffaf74
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: bike-api-config
+          # Ready only once the model has loaded (/health answers 503 until then).
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 6
+          # Restarts the pod only if the web server itself stops answering.
+          livenessProbe:
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi

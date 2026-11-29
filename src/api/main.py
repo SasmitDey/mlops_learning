@@ -52,7 +52,7 @@ Instrumentator().instrument(app).expose(app)
 @app.get("/health")
 def health():
     if state["model"] is None:
-        raise HTTPException(status_code=503, detail="Model not loaded")
+        raise HTTPException(status_code=503, detail="Model loading unsuccesfull")
     return {"status": "healthy", "model_version": state["version"]}
 
 
