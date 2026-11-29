@@ -1,0 +1,9 @@
+pandas 
+numpy
+scikit-learn
+mlflow
+prometheus-fastapi-instrumentator
+pydantic
+lightgbm
+fastapi
+uvicorn
