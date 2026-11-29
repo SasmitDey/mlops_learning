@@ -33,6 +33,21 @@ services:
       --backend-store-uri postgresql+psycopg2://mlflow:mlflow@postgres:5432/mlflow
       --artifacts-destination s3://mlflow
       --serve-artifacts
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    depends_on:
+      - mlflow
+    ports:
+      - "8000:8000"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: bike_rentals_model
+      MODEL_ALIAS: production
+    volumes:
+      - ./logs:/app/logs   # request log, read later by the drift check
     
 
 volumes:
