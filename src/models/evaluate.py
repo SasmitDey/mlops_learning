@@ -4,6 +4,7 @@ Both are scored on the same test data. The "production" alias moves to the
 new version only if the new version has a lower MAE. If no model has the
 alias yet, the newest version becomes production.
 """
+
 import os
 
 import mlflow
