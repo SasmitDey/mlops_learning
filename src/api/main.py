@@ -66,7 +66,7 @@ def predict(features: BikeFeatures):
         df = pd.DataFrame([row]).astype("float64")
         value = float(state["model"].predict(df)[0])
     except (MlflowException, ValueError, TypeError) as e:
-        raise HTTPException(status_code=500, detail=f"Prediction failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Prediction failed: {e}") from None
 
     # Keep every request, for the drift check later.
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
