@@ -13,7 +13,7 @@ boto3
 pyyaml
 pytest
 httpx
-ruff
+ruff=0.17.6
 pre-commit
 dvc[s3]
 locust
