@@ -1,0 +1,37 @@
+# A temporary traffic generator that runs INSIDE the cluster, so it keeps
+# working while pods are replaced (a port-forward from your computer would not).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: locust
+spec:
+  restartPolicy: Never
+  containers:
+    - name: locust
+      image: locustio/locust
+      args:
+        - "-f"
+        - "/mnt/locust/locustfile.py"
+        - "--headless"
+        - "-u"
+        - "10" # simulated users
+        - "-r"
+        - "2" # users started per second
+        - "-t"
+        - "15m" # run time
+        - "--host"
+        - "http://bike-api"
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
+      volumeMounts:
+        - name: locustfile
+          mountPath: /mnt/locust
+  volumes:
+    - name: locustfile
+      configMap:
+        name: locustfile
