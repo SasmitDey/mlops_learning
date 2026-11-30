@@ -48,9 +48,39 @@ services:
       MODEL_NAME: bike_rentals_model
       MODEL_ALIAS: production
     volumes:
-      - ./logs:/app/logs   # request log, read later by the drift check
+      - ./logs:/app/logs   
     
+  prometheus:
+    image: prom/prometheus:3.16
+    container_name: prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/monitoring/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/monitoring/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+
 
 volumes:
   minio_data:
   pg_data:
+  prometheus_data:
+  grafana_data:
