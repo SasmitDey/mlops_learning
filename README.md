@@ -312,9 +312,6 @@ Drift means the data arriving at the live service no longer looks like the data 
 
 You should see: little or no drift for `live_normal.csv`, and drift reported for `live_shifted.csv`, with temperature and dew point among the columns that stand out. The MAE for the summer data should be clearly worse. Write both numbers down.
 
-Evidently's interface changes between versions. If imports fail, pin the version you installed and follow the documentation for that version.
-
-Write three or four lines in your own words about the difference between data drift (inputs change), concept drift (the relationship between inputs and rentals changes) and delayed labels (you only learn the real rentals later). Interviewers ask about this.
 
 ### Part 13: Retrain automatically with Prefect
 
