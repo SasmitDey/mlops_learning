@@ -51,7 +51,7 @@ def run_dvc_repro():
         text=True,
         encoding="utf-8",
         errors="replace",
-        env=env
+        env=env,
     )
     print(completed.stdout)
     if completed.stderr:
@@ -80,8 +80,6 @@ def retrain_flow(
     run_dvc_repro()
     return "retrained"
 
+
 if __name__ == "__main__":
-    retrain_flow.serve(
-        name="daily-retrain",
-        cron="*/5 * * * *"
-    )
+    retrain_flow.serve(name="daily-retrain", cron="*/5 * * * *")
