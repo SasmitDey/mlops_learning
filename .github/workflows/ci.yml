@@ -31,7 +31,7 @@ jobs:
             requirements-dev.txt
 
       - name: Install packages
-        run: pip install -r requirements-dev.txt
+        run: pip install -r requirements-dev.txt bandit
 
       - name: Check code style
         run: |
@@ -40,3 +40,6 @@ jobs:
 
       - name: Run tests
         run: pytest -q
+
+      - name: Bandit
+        run: bandit -r . -ll
