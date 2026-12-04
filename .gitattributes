@@ -1,1 +1,2 @@
 * text=auto eol=lf
+reports/*.html linguist-generated=true
